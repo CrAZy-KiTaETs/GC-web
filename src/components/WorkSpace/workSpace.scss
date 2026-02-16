@@ -1,0 +1,106 @@
+@use '../../styles/components.scss' as *;
+
+.workSpace {
+  // background-image: url('/assets/images/header.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  &__card {
+    display: grid;
+    grid-template: 1fr auto / 70% auto;
+    gap: 32px;
+    padding: 64px;
+    border: 1px solid $white-12;
+    backdrop-filter: blur(16px);
+    border-radius: 64px;
+
+    @include tablet {
+      border-radius: 48px;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @include mobile-big {
+      padding: 16px;
+      border-radius: 32px;
+      gap: 16px;
+    }
+  }
+
+  &__h2 {
+    font-size: 80px;
+    grid-column-start: 2 span;
+
+    @include pc {
+      max-width: 1024px;
+      font-size: 60px;
+    }
+
+    @include laptop {
+      font-size: 46px;
+    }
+
+    @include tablet-big {
+      font-size: 42px;
+      line-height: 58px;
+    }
+
+    @include tablet {
+      line-height: 42px;
+      font-size: 32px;
+    }
+
+    @include mobile-big {
+      font-size: 28px;
+      line-height: 38px;
+    }
+
+    @include mobile {
+      font-size: 24px;
+      line-height: 30px;
+    }
+  }
+
+  p {
+    font-size: 32px;
+    line-height: 44px;
+    font-family: 'Inter-200';
+    grid-area: 2/1;
+    @include laptop {
+      font-size: 28px;
+      line-height: 40px;
+    }
+    @include tablet {
+      font-size: 24px;
+      line-height: 32px;
+    }
+
+    @include mobile-big {
+      font-size: 18px;
+    }
+    @include mobile {
+      font-size: 14px;
+    }
+  }
+
+  a {
+    @include button-img;
+    grid-area: 2/2;
+    margin-left: auto;
+    margin-top: auto;
+    @include tablet {
+      grid-area: 3/1;
+      margin: 0;
+    }
+
+    @include mobile-big {
+      width: 100%;
+      justify-content: space-between;
+      backdrop-filter: blur(0);
+      background-color: transparent;
+    }
+  }
+}
